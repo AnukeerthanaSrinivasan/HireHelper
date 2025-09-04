@@ -17,7 +17,15 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+
+  position: fixed;    /* make header fixed */
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;       /* lock height */
+  z-index: 1000;      /* stay above everything */
 }
+
 
 .header-left {
   display: flex;
@@ -95,11 +103,15 @@ body {
   width: 240px;
   background-color: white;
   border-right: 1px solid #e0e0e0;
-  height: calc(100vh - 60px);
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
+
+  position: fixed;   
+  top: 60px;          /* push below header */
+  left: 0;
+  height: calc(100vh - 60px); /* full height minus header */
+  overflow-y: auto;
 }
+
+
 
 .sidebar-item {
   padding: 14px 24px;
@@ -147,6 +159,45 @@ body {
   color: inherit;         
 }
 
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 20px; /* Increased from 15px to 20px for more spacing */
+  margin-bottom: 15px; /* Add some bottom margin for separation from next elements */
+}
+
+.form-row select,
+.form-row input[type="date"] {
+  height: 40px; /* same height */
+  padding: 12px 45px 12px 12px; /* leave space for icon */
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.select-wrapper {
+  position: relative;
+  display: inline-block;
+  width: 200px; /* adjust as needed */
+}
+
+.select-wrapper select {
+  width: 100%;
+  appearance: none; /* hide default arrow */
+}
+
+.select-wrapper::after {
+  content: "🌐"; /* your language icon */
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 16px;
+  color: #555;
+}
 
 .content {
   flex: 1;
@@ -156,8 +207,18 @@ body {
   justify-content: center;
   align-items: flex-start;
   overflow-y: auto;
+
+  margin-left: 240px;   /* account for sidebar */
+  margin-top: 60px;     /* account for header */
 }
 
+.select-wrapper select {
+  padding-right: 45px;
+}
+
+.select-wrapper::after {
+  right: 15px;
+}
 .account-form-container {
   background-color: white;
   width: 100%;
@@ -201,6 +262,7 @@ body {
   font-size: 14px;
   outline: none;
 }
+
 
 .form-input:focus,
 .form-textarea:focus,

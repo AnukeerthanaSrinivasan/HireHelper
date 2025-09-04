@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hire A Helper – My Requests</title>
+  <link rel="stylesheet" href="myrequest.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+  <div class="brand">
+    <div class="dot"></div>
+    <span>Hire A Helper</span>
+  </div>
+
+  <nav class="menu">
+    <a class="item" href="../Feed/Feed.html">Feed</a>
+    <a class="item" href="../MyTask/mytask.html">My Tasks</a>
+    <a class="item" href="../Request/request.html">Requests</a>
+    <a class="item active" href="./myrequest.html">My Requests</a>
+    <a class="item" href="../AddTask/AddTask.html">Add Task</a>
+    <a class="item" href="../Settings/Settings.html">Settings</a>
+  </nav>
+</aside>
+
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <div class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+          <input placeholder="Search products..." />
+        </div>
+        <a class="profile" href="#">
+          <img src="https://avatar.iran.liara.run/public/12" alt="avatar" />
+          <div class="who">
+            <strong>shadcn</strong>
+            <small>me@example.com</small>
+          </div>
+        </a>
+      </header>
+
+      <section class="page">
+        <h1>My Requests</h1>
+        <p class="sub">Helps to track the request you have sent.</p>
+
+        <div class="filters">
+          <input class="filter-input" placeholder="Filter tasks" />
+          <button class="chip">Status</button>
+          <button class="chip">Priority</button>
+          <div class="right">
+            <button class="chip">View</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="grid">
+            <thead>
+              <tr>
+                <th style="width:38px"><input id="selectAll" type="checkbox" /></th>
+                <th>Tasks</th>
+                <th>Title</th>
+                <th class="center">Status</th>
+                <th class="center">Priority</th>
+                <th style="width:36px" class="center">⋯</th>
+              </tr>
+            </thead>
+            <tbody id="rows">
+              <!-- JS inserts demo rows so checkboxes work -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="myrequest.js"></script>
+</body>
+</html>
